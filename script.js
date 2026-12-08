@@ -44,6 +44,14 @@ const eventsData = {
 // Placeholder copy/links — swap in real titles/descriptions/prices/purchase URLs later.
 const zinesData = [
     {
+        title: 'Ruins, Child Zine',
+        description: 'A zine full of recipes, illustrations, and writings including exploring our theme of "preservation".',
+        dimensions: '14 pages, 8.5 x 5.5 in',
+        price: '$10',
+        purchaseUrl: 'https://buy.stripe.com/00wcN6fZCgE55EHckJ5wI07',
+        gallery: ['img/zine/zine5_1.png', 'img/zine/zine5_2.png']
+    },
+    {
         title: 'The Light Eaters Zine',
         description: 'A zine full of recipes, illustrations, and writings including features from our guest chefs.',
         dimensions: '14 pages, 11 x 4.25 in',
