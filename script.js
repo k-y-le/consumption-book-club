@@ -1,5 +1,3 @@
-const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyH4YPqNGVa3tZA5VOQWcDr-mMf49h8QyL0SPTA-3aFqC1FCv6YDYDat8oWmcUvUbGz/exec';
-
 const eventsData = {
     'light-eaters': {
         title: 'The Light Eaters',
@@ -316,52 +314,4 @@ document.addEventListener('DOMContentLoaded', function () {
 
     window.addEventListener('popstate', applyRoute);
     applyRoute();
-
-    // ── Newsletter ────────────────────────────────────────────────────
-    async function handleEmailSubmit(emailInput, subscribeBtn, checkmark) {
-        const email = emailInput.value.trim();
-        if (!email || !email.includes('@')) {
-            alert('Please enter a valid email address');
-            return;
-        }
-
-        subscribeBtn.disabled = true;
-        subscribeBtn.textContent = 'sending...';
-
-        try {
-            await fetch(GOOGLE_SCRIPT_URL, {
-                method: 'POST',
-                mode: 'no-cors',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email })
-            });
-
-            subscribeBtn.style.display = 'none';
-            emailInput.style.display = 'none';
-            checkmark.style.display = 'block';
-            emailInput.value = '';
-
-            setTimeout(() => {
-                subscribeBtn.style.display = 'block';
-                emailInput.style.display = 'block';
-                checkmark.style.display = 'none';
-                subscribeBtn.disabled = false;
-                subscribeBtn.textContent = 'stay tuned';
-            }, 3000);
-        } catch (err) {
-            console.error(err);
-            alert('There was an error submitting your email. Please try again.');
-            subscribeBtn.disabled = false;
-            subscribeBtn.textContent = 'stay tuned';
-        }
-    }
-
-    const subscribeBtn = document.getElementById('subscribeBtn');
-    const emailInput = document.getElementById('emailInput');
-    const checkmark = document.getElementById('checkmark');
-
-    if (subscribeBtn) {
-        subscribeBtn.addEventListener('click', () => handleEmailSubmit(emailInput, subscribeBtn, checkmark));
-        emailInput.addEventListener('keypress', e => { if (e.key === 'Enter') subscribeBtn.click(); });
-    }
 });

@@ -144,7 +144,6 @@ body::before {
     gap: 15px;
     align-items: center;
     justify-content: center;
-    position: relative;
 }
 
 .email-input {
@@ -167,15 +166,6 @@ body::before {
 
 .email-input:focus {
     outline: none;
-}
-
-.checkmark {
-    display: none;
-    font-size: 3rem;
-    color: var(--accent);
-    font-style: normal;
-    position: absolute;
-    right: -50px;
 }
 
 .btn {
@@ -423,10 +413,5 @@ body a:hover {
         width: 100%;
         font-size: 1rem;
         padding: 12px 20px;
-    }
-
-    .checkmark {
-        position: static;
-        margin-top: 10px;
     }
 }
